@@ -124,7 +124,7 @@ st.markdown(f"""
         border-bottom: 1px solid var(--fs-border);
     }}
     .block-container {{
-        padding-top: 2.1rem !important;
+        padding-top: 4.4rem !important;
         padding-bottom: 2.5rem !important;
         max-width: 1420px;
     }}
@@ -601,6 +601,7 @@ st.markdown(f"""
         border: 1px solid var(--fs-border-strong) !important;
         box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05) !important;
         transition: all 0.15s ease !important;
+        white-space: nowrap !important;
     }}
 
     .stButton > button:hover {{
@@ -741,7 +742,7 @@ if not st.session_state.authenticated:
 
     _, top_toggle_col = st.columns([11, 1])
     with top_toggle_col:
-        toggle_icon = "☀️" if is_night else "🌙"
+        toggle_icon = "🌙" if is_night else "☀️"
         toggle_tip = "Switch to Day Mode" if is_night else "Switch to Night Mode"
         if st.button(toggle_icon, key="auth_theme_toggle", help=toggle_tip, use_container_width=True):
             st.session_state.theme_mode = "Day" if is_night else "Night"
@@ -910,7 +911,7 @@ else:
     """, unsafe_allow_html=True)
 
     # Top Website Header Bar (Right Corner: Session Verified, Operator Icon, Day/Night Icon, Logout)
-    hdr_left, hdr_info, hdr_theme, hdr_logout = st.columns([4.4, 4.4, 0.75, 1.25], vertical_alignment="center")
+    hdr_left, hdr_info, hdr_theme, hdr_logout = st.columns([3.8, 3.6, 0.9, 1.7], vertical_alignment="center")
     with hdr_left:
         st.markdown(f"""
         <div class="top-bar-brand">
@@ -929,7 +930,7 @@ else:
         </div>
         """, unsafe_allow_html=True)
     with hdr_theme:
-        theme_icon = "☀️" if is_night else "🌙"
+        theme_icon = "🌙" if is_night else "☀️"
         theme_help = "Switch to Day Mode" if is_night else "Switch to Night Mode"
         if st.button(theme_icon, key="hdr_theme_toggle", help=theme_help, use_container_width=True):
             st.session_state.theme_mode = "Day" if is_night else "Night"
