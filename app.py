@@ -962,7 +962,7 @@ else:
                     <span class="status-dot"></span> Surveillance Active
                 </div>
                 <div class="op-status-badge">
-                    ID: {user['username']}
+                    Operator: {user['username']}
                 </div>
             </div>
         </div>
@@ -1275,7 +1275,7 @@ else:
                 </div>
             </div>
             <div class="op-status-badge">
-                ID: {user['username']}
+                Operator: {user['username']}
             </div>
         </div>
         """, unsafe_allow_html=True)
@@ -1505,7 +1505,7 @@ else:
                 </div>
             </div>
             <div class="op-status-badge">
-                ID: {user['username']}
+                Operator: {user['username']}
             </div>
         </div>
         """, unsafe_allow_html=True)
@@ -1633,7 +1633,7 @@ else:
                 </div>
             </div>
             <div class="op-status-badge">
-                ID: {user['username']}
+                Operator: {user['username']}
             </div>
         </div>
         """, unsafe_allow_html=True)
@@ -1698,7 +1698,7 @@ else:
                 </div>
             </div>
             <div class="op-status-badge">
-                ID: {user['username']}
+                Operator: {user['username']}
             </div>
         </div>
         """, unsafe_allow_html=True)
