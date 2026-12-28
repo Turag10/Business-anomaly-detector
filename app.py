@@ -53,218 +53,268 @@ st.set_page_config(
     initial_sidebar_state="expanded"
 )
 
-# FinShield Enterprise Light Neutral Gray Design System
-st.markdown("""
+# Theme Mode State (Day / Night)
+if "theme_mode" not in st.session_state:
+    st.session_state.theme_mode = "Day"
+
+is_night = st.session_state.theme_mode == "Night"
+
+T = {
+    "bg": "#0B1120" if is_night else "#EEF1F6",
+    "dot": "#1E293B" if is_night else "#D5DCE6",
+    "header_bg": "rgba(11, 17, 32, 0.86)" if is_night else "rgba(238, 241, 246, 0.86)",
+    "surface": "#131C2E" if is_night else "#FFFFFF",
+    "surface_alt": "#1A253B" if is_night else "#F8FAFC",
+    "sidebar_bg": "#0F172A" if is_night else "#E4E8F0",
+    "border": "#24324A" if is_night else "#D5DCE6",
+    "border_strong": "#334155" if is_night else "#CBD5E1",
+    "text": "#F1F5F9" if is_night else "#0F172A",
+    "text_muted": "#94A3B8" if is_night else "#64748B",
+    "text_soft": "#CBD5E1" if is_night else "#334155",
+    "accent": "#14B8A6" if is_night else "#0F766E",
+    "accent_hover": "#0D9488" if is_night else "#115E59",
+    "accent_soft": "rgba(20, 184, 166, 0.14)" if is_night else "rgba(15, 118, 110, 0.10)",
+    "accent_2": "#38BDF8" if is_night else "#0284C7",
+    "grid": "#1E293B" if is_night else "#F1F5F9",
+    "plotly_template": "plotly_dark" if is_night else "plotly_white",
+    "geo_land": "#162033" if is_night else "#F8FAFC",
+    "geo_lake": "#0B1120" if is_night else "#EEF1F6",
+    "geo_sub": "#24324A" if is_night else "#E2E8F0",
+    "amber_text": "#FBBF24" if is_night else "#B45309",
+    "crimson_text": "#F87171" if is_night else "#DC2626",
+    "emerald_text": "#34D399" if is_night else "#059669",
+}
+
+# FinShield Enterprise Adaptive Day/Night Design System
+st.markdown(f"""
 <style>
     @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap');
 
+    :root {{
+        --fs-bg: {T["bg"]};
+        --fs-surface: {T["surface"]};
+        --fs-surface-alt: {T["surface_alt"]};
+        --fs-border: {T["border"]};
+        --fs-border-strong: {T["border_strong"]};
+        --fs-text: {T["text"]};
+        --fs-muted: {T["text_muted"]};
+        --fs-soft: {T["text_soft"]};
+        --fs-accent: {T["accent"]};
+        --fs-accent-hover: {T["accent_hover"]};
+        --fs-accent-2: {T["accent_2"]};
+    }}
+
     /* Base Typography & Canvas */
-    html, body, [class*="css"] {
+    html, body, [class*="css"] {{
         font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
         -webkit-font-smoothing: antialiased;
-    }
+        color: var(--fs-text);
+    }}
 
-    code, pre, .mono {
+    code, pre, .mono {{
         font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace !important;
-    }
+    }}
 
     /* Hide Default Streamlit Chrome for Bespoke SaaS Feel */
-    #MainMenu { visibility: hidden; }
-    footer { visibility: hidden; }
-    [data-testid="stHeader"] {
-        background: rgba(238, 241, 246, 0.85) !important;
+    #MainMenu {{ visibility: hidden; }}
+    footer {{ visibility: hidden; }}
+    [data-testid="stHeader"] {{
+        background: {T["header_bg"]} !important;
         backdrop-filter: blur(8px);
-        border-bottom: 1px solid #DCE3EC;
-    }
-    .block-container {
+        border-bottom: 1px solid var(--fs-border);
+    }}
+    .block-container {{
         padding-top: 2.1rem !important;
         padding-bottom: 2.5rem !important;
         max-width: 1420px;
-    }
+    }}
 
-    /* Soft Neutral Gray Canvas with Subtle Architectural Dot-Grid */
-    .stApp {
-        background-color: #EEF1F6 !important;
-        background-image: radial-gradient(#D5DCE6 0.85px, transparent 0.85px) !important;
+    /* Adaptive Neutral/Obsidian Canvas with Architectural Dot-Grid */
+    .stApp {{
+        background-color: var(--fs-bg) !important;
+        background-image: radial-gradient({T["dot"]} 0.85px, transparent 0.85px) !important;
         background-size: 22px 22px !important;
-        color: #0F172A !important;
-    }
+        color: var(--fs-text) !important;
+    }}
+
+    /* Global Streamlit Text & Labels in Night/Day */
+    .stMarkdown, .stMarkdown p, .stMarkdown li, label, [data-testid="stWidgetLabel"] p,
+    [data-testid="stCaptionContainer"], .stMetric label, [data-testid="stMetricValue"] {{
+        color: var(--fs-text) !important;
+    }}
+    [data-testid="stCaptionContainer"] p {{
+        color: var(--fs-muted) !important;
+    }}
 
     /* ----------------------------------------------------------------- */
     /* AUTHENTICATION PORTAL & ANIMATIONS                                */
     /* ----------------------------------------------------------------- */
-    @keyframes authCardEntrance {
-        0% {
-            opacity: 0;
-            transform: translateY(18px) scale(0.985);
-        }
-        100% {
-            opacity: 1;
-            transform: translateY(0) scale(1);
-        }
-    }
+    @keyframes authCardEntrance {{
+        0% {{ opacity: 0; transform: translateY(18px) scale(0.985); }}
+        100% {{ opacity: 1; transform: translateY(0) scale(1); }}
+    }}
 
-    @keyframes shieldBob {
-        0%, 100% { transform: translateY(0); }
-        50% { transform: translateY(-4px); }
-    }
+    @keyframes shieldBob {{
+        0%, 100% {{ transform: translateY(0); }}
+        50% {{ transform: translateY(-4px); }}
+    }}
 
-    @keyframes pulseRingSoft {
-        0% { box-shadow: 0 0 0 0 rgba(29, 78, 216, 0.22); }
-        70% { box-shadow: 0 0 0 10px rgba(29, 78, 216, 0); }
-        100% { box-shadow: 0 0 0 0 rgba(29, 78, 216, 0); }
-    }
+    @keyframes pulseRingSoft {{
+        0% {{ box-shadow: 0 0 0 0 rgba(20, 184, 166, 0.24); }}
+        70% {{ box-shadow: 0 0 0 10px rgba(20, 184, 166, 0); }}
+        100% {{ box-shadow: 0 0 0 0 rgba(20, 184, 166, 0); }}
+    }}
 
-    @keyframes livePulse {
-        0%, 100% { opacity: 1; transform: scale(1); }
-        50% { opacity: 0.55; transform: scale(0.9); }
-    }
+    @keyframes livePulse {{
+        0%, 100% {{ opacity: 1; transform: scale(1); }}
+        50% {{ opacity: 0.55; transform: scale(0.9); }}
+    }}
 
-    .auth-card-wrapper {
+    .auth-card-wrapper {{
         animation: authCardEntrance 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-        background: #FFFFFF;
-        border: 1px solid #D5DCE6;
-        border-top: 3px solid #1D4ED8;
+        background: var(--fs-surface);
+        border: 1px solid var(--fs-border);
+        border-top: 3px solid var(--fs-accent);
         border-radius: 14px;
         padding: 32px 36px 26px 36px;
-        box-shadow: 0 10px 30px -6px rgba(15, 23, 42, 0.08), 0 2px 6px rgba(15, 23, 42, 0.04);
+        box-shadow: 0 12px 32px -6px rgba(2, 6, 23, 0.14);
         max-width: 490px;
-        margin: 18px auto 24px auto;
-    }
+        margin: 14px auto 24px auto;
+    }}
 
-    .auth-logo-badge {
+    .auth-logo-badge {{
         display: inline-flex;
         align-items: center;
         justify-content: center;
         width: 74px;
         height: 74px;
         border-radius: 16px;
-        background: #F8FAFC;
-        border: 1px solid #CBD5E1;
+        background: #FFFFFF;
+        border: 1px solid var(--fs-border-strong);
         margin-bottom: 12px;
         position: relative;
         overflow: hidden;
-        box-shadow: 0 4px 14px rgba(29, 78, 216, 0.12);
+        box-shadow: 0 4px 16px rgba(15, 118, 110, 0.18);
         animation: shieldBob 3.6s ease-in-out infinite, pulseRingSoft 3s infinite;
-    }
+    }}
 
-    .auth-logo-badge img {
+    .auth-logo-badge img {{
         width: 56px;
         height: 56px;
         object-fit: contain;
         display: block;
-    }
+    }}
 
-    .auth-brand-name {
-        font-size: 1.7rem;
+    .auth-brand-name {{
+        font-size: 1.72rem;
         font-weight: 800;
-        color: #0F172A;
+        color: var(--fs-text);
         margin: 0;
         letter-spacing: -0.025em;
         line-height: 1.15;
-    }
+    }}
 
-    .auth-tagline {
+    .auth-tagline {{
         font-size: 0.76rem;
         font-weight: 700;
-        color: #1D4ED8;
+        color: var(--fs-accent);
         text-transform: uppercase;
         letter-spacing: 0.07em;
         margin-top: 5px;
         margin-bottom: 6px;
-    }
+    }}
 
-    .auth-subtitle {
-        color: #64748B;
+    .auth-subtitle {{
+        color: var(--fs-muted);
         font-size: 0.85rem;
         margin-top: 2px;
         margin-bottom: 14px;
         line-height: 1.4;
-    }
+    }}
 
-    .auth-security-pill {
+    .auth-security-pill {{
         display: inline-flex;
         align-items: center;
         gap: 6px;
-        background: #F1F5F9;
-        border: 1px solid #E2E8F0;
+        background: var(--fs-surface-alt);
+        border: 1px solid var(--fs-border);
         border-radius: 999px;
         padding: 4px 11px;
         font-size: 0.72rem;
         font-weight: 600;
-        color: #475569;
+        color: var(--fs-soft);
         margin-bottom: 12px;
-    }
+    }}
 
-    .auth-user-badge {
-        background: #FFFFFF;
-        border: 1px solid #D5DCE6;
+    .auth-user-badge {{
+        background: var(--fs-surface);
+        border: 1px solid var(--fs-border);
         border-radius: 10px;
         padding: 11px 14px;
         margin-bottom: 10px;
-        box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
-    }
+        box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+    }}
 
-    .sidebar-brand-card {
-        background: #FFFFFF;
-        border: 1px solid #D5DCE6;
-        border-top: 3px solid #1D4ED8;
+    .sidebar-brand-card {{
+        background: var(--fs-surface);
+        border: 1px solid var(--fs-border);
+        border-top: 3px solid var(--fs-accent);
         border-radius: 10px;
         padding: 13px 14px;
-        margin-bottom: 12px;
-        box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
-    }
+        margin-bottom: 10px;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+    }}
 
-    .sidebar-brand-header {
+    .sidebar-brand-header {{
         display: flex;
         align-items: center;
         gap: 11px;
-    }
+    }}
 
-    .sidebar-brand-img {
+    .sidebar-brand-img {{
         width: 38px;
         height: 38px;
         object-fit: contain;
         border-radius: 8px;
-        background: #F8FAFC;
+        background: #FFFFFF;
         border: 1px solid #E2E8F0;
         padding: 2px;
         flex-shrink: 0;
-    }
+    }}
 
-    .sidebar-brand-title {
+    .sidebar-brand-title {{
         font-size: 1.15rem;
         font-weight: 800;
-        color: #0F172A;
+        color: var(--fs-text);
         letter-spacing: -0.02em;
         line-height: 1.1;
-    }
+    }}
 
-    .sidebar-brand-badge {
+    .sidebar-brand-badge {{
         font-size: 0.63rem;
         font-weight: 700;
-        color: #1D4ED8;
+        color: var(--fs-accent);
         letter-spacing: 0.07em;
         text-transform: uppercase;
         margin-top: 2px;
-    }
+    }}
 
-    .sidebar-brand-tagline {
+    .sidebar-brand-tagline {{
         font-size: 0.72rem;
         font-weight: 500;
-        color: #64748B;
+        color: var(--fs-muted);
         margin-top: 9px;
         line-height: 1.35;
-        border-top: 1px solid #F1F5F9;
+        border-top: 1px solid var(--fs-border);
         padding-top: 7px;
-    }
+    }}
 
     /* ----------------------------------------------------------------- */
     /* DASHBOARD ELEMENTS                                                */
     /* ----------------------------------------------------------------- */
-    .op-header {
-        background: #FFFFFF;
-        border: 1px solid #D5DCE6;
+    .op-header {{
+        background: var(--fs-surface);
+        border: 1px solid var(--fs-border);
         border-radius: 10px;
         padding: 18px 22px;
         margin-bottom: 18px;
@@ -273,265 +323,264 @@ st.markdown("""
         align-items: center;
         flex-wrap: wrap;
         gap: 12px;
-        box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04), 0 4px 12px rgba(15, 23, 42, 0.02);
-    }
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    }}
 
-    .op-breadcrumb {
+    .op-breadcrumb {{
         font-size: 0.72rem;
         font-weight: 700;
-        color: #1D4ED8;
+        color: var(--fs-accent);
         text-transform: uppercase;
         letter-spacing: 0.06em;
         margin-bottom: 3px;
-    }
+    }}
 
-    .op-title {
+    .op-title {{
         font-size: 1.48rem;
         font-weight: 800;
-        color: #0F172A;
+        color: var(--fs-text);
         margin: 0;
         letter-spacing: -0.02em;
         line-height: 1.2;
-    }
+    }}
 
-    .op-subtitle {
-        color: #64748B;
+    .op-subtitle {{
+        color: var(--fs-muted);
         font-size: 0.86rem;
         margin-top: 3px;
         margin-bottom: 0;
-    }
+    }}
 
-    .op-status-badge {
+    .op-status-badge {{
         display: inline-flex;
         align-items: center;
         gap: 7px;
-        background: #F8FAFC;
-        border: 1px solid #DCE3EC;
+        background: var(--fs-surface-alt);
+        border: 1px solid var(--fs-border);
         border-radius: 999px;
         padding: 6px 13px;
         font-size: 0.78rem;
         font-weight: 600;
-        color: #334155;
-    }
+        color: var(--fs-soft);
+    }}
 
-    .status-dot {
+    .status-dot {{
         width: 7px;
         height: 7px;
-        background: #059669;
+        background: #10B981;
         border-radius: 50%;
         display: inline-block;
         animation: livePulse 2.2s ease-in-out infinite;
-    }
+    }}
 
     /* Standard 4-Metric Grid */
-    .metric-grid-4 {
+    .metric-grid-4 {{
         display: grid;
         grid-template-columns: repeat(4, 1fr);
         gap: 16px;
         margin-bottom: 18px;
-    }
+    }}
 
-    @media (max-width: 1100px) {
-        .metric-grid-4 { grid-template-columns: repeat(2, 1fr); }
-    }
+    @media (max-width: 1100px) {{
+        .metric-grid-4 {{ grid-template-columns: repeat(2, 1fr); }}
+    }}
 
-    @media (max-width: 640px) {
-        .metric-grid-4 { grid-template-columns: 1fr; }
-    }
+    @media (max-width: 640px) {{
+        .metric-grid-4 {{ grid-template-columns: 1fr; }}
+    }}
 
-    .op-card {
-        background: #FFFFFF;
-        border: 1px solid #D5DCE6;
-        border-top: 3px solid #94A3B8;
+    .op-card {{
+        background: var(--fs-surface);
+        border: 1px solid var(--fs-border);
+        border-top: 3px solid var(--fs-muted);
         border-radius: 10px;
         padding: 16px 20px;
-        box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
         display: flex;
         flex-direction: column;
         justify-content: space-between;
         transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
-    }
+    }}
 
-    .op-card:hover {
+    .op-card:hover {{
         transform: translateY(-1px);
-        border-color: #CBD5E1;
-        box-shadow: 0 6px 16px -4px rgba(15, 23, 42, 0.07);
-    }
+        border-color: var(--fs-border-strong);
+        box-shadow: 0 6px 16px -4px rgba(0, 0, 0, 0.10);
+    }}
 
-    .op-card.accent-cobalt { border-top-color: #1D4ED8; }
-    .op-card.accent-amber  { border-top-color: #D97706; }
-    .op-card.accent-crimson{ border-top-color: #DC2626; }
-    .op-card.accent-slate  { border-top-color: #334155; }
+    .op-card.accent-cobalt {{ border-top-color: var(--fs-accent); }}
+    .op-card.accent-amber  {{ border-top-color: #D97706; }}
+    .op-card.accent-crimson{{ border-top-color: #DC2626; }}
+    .op-card.accent-slate  {{ border-top-color: var(--fs-accent-2); }}
 
-    .op-card-label {
+    .op-card-label {{
         font-size: 0.72rem;
         font-weight: 700;
-        color: #64748B;
+        color: var(--fs-muted);
         text-transform: uppercase;
         letter-spacing: 0.05em;
         margin-bottom: 6px;
-    }
+    }}
 
-    .op-card-val {
+    .op-card-val {{
         font-size: 1.8rem;
         font-weight: 800;
-        color: #0F172A;
+        color: var(--fs-text);
         line-height: 1.15;
         letter-spacing: -0.02em;
         font-feature-settings: "tnum";
         font-variant-numeric: tabular-nums;
-    }
+    }}
 
-    .op-card-context {
+    .op-card-context {{
         font-size: 0.78rem;
-        color: #64748B;
+        color: var(--fs-muted);
         margin-top: 7px;
         white-space: nowrap;
         overflow: hidden;
         text-overflow: ellipsis;
-    }
+    }}
 
     /* Clean Card Container for Plots */
-    .panel-box {
-        background: #FFFFFF;
-        border: 1px solid #D5DCE6;
+    .panel-box {{
+        background: var(--fs-surface);
+        border: 1px solid var(--fs-border);
         border-radius: 10px;
         padding: 18px 20px;
         margin-bottom: 16px;
-        box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
-    }
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+    }}
 
-    .panel-title {
+    .panel-title {{
         font-size: 0.96rem;
         font-weight: 700;
-        color: #0F172A;
+        color: var(--fs-text);
         margin-bottom: 2px;
         letter-spacing: -0.01em;
-    }
+    }}
 
-    .panel-desc {
+    .panel-desc {{
         font-size: 0.8rem;
-        color: #64748B;
+        color: var(--fs-muted);
         margin-bottom: 12px;
-    }
+    }}
 
     /* Bespoke Sidebar */
-    [data-testid="stSidebar"] {
-        background-color: #E4E8F0 !important;
-        border-right: 1px solid #CBD5E1 !important;
-    }
+    [data-testid="stSidebar"] {{
+        background-color: {T["sidebar_bg"]} !important;
+        border-right: 1px solid var(--fs-border) !important;
+    }}
 
     /* Custom Pill Navigation inside Sidebar */
-    [data-testid="stSidebar"] div[role="radiogroup"] {
+    [data-testid="stSidebar"] div[role="radiogroup"] {{
         gap: 4px;
-    }
-    [data-testid="stSidebar"] div[role="radiogroup"] label {
+    }}
+    [data-testid="stSidebar"] div[role="radiogroup"] label {{
         background: transparent;
         border: 1px solid transparent;
         border-radius: 8px;
         padding: 7px 10px;
         margin-bottom: 2px;
         transition: all 0.15s ease;
-    }
-    [data-testid="stSidebar"] div[role="radiogroup"] label:hover {
-        background: rgba(255, 255, 255, 0.65);
-        border-color: #CBD5E1;
-    }
-    [data-testid="stSidebar"] div[role="radiogroup"] label:has(input:checked) {
-        background: #FFFFFF !important;
-        border: 1px solid #CBD5E1 !important;
-        border-left: 3px solid #1D4ED8 !important;
-        box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+    }}
+    [data-testid="stSidebar"] div[role="radiogroup"] label:hover {{
+        background: {T["accent_soft"]};
+        border-color: var(--fs-border);
+    }}
+    [data-testid="stSidebar"] div[role="radiogroup"] label:has(input:checked) {{
+        background: var(--fs-surface) !important;
+        border: 1px solid var(--fs-border-strong) !important;
+        border-left: 3px solid var(--fs-accent) !important;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
         font-weight: 600;
-    }
+    }}
 
     /* Segmented Tabs */
-    .stTabs [data-baseweb="tab-list"] {
-        background: #F1F5F9;
+    .stTabs [data-baseweb="tab-list"] {{
+        background: var(--fs-surface-alt);
         padding: 4px;
         border-radius: 8px;
-        border: 1px solid #E2E8F0;
+        border: 1px solid var(--fs-border);
         gap: 4px;
-    }
-    .stTabs [data-baseweb="tab"] {
+    }}
+    .stTabs [data-baseweb="tab"] {{
         border-radius: 6px !important;
         padding: 6px 14px !important;
         font-weight: 600 !important;
         font-size: 0.85rem !important;
-        color: #475569 !important;
+        color: var(--fs-muted) !important;
         border: none !important;
-    }
-    .stTabs [aria-selected="true"] {
-        background: #FFFFFF !important;
-        color: #0F172A !important;
-        box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06) !important;
-    }
-    .stTabs [data-baseweb="tab-highlight"] {
+    }}
+    .stTabs [aria-selected="true"] {{
+        background: var(--fs-surface) !important;
+        color: var(--fs-text) !important;
+        box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08) !important;
+    }}
+    .stTabs [data-baseweb="tab-highlight"] {{
         display: none !important;
-    }
+    }}
 
-    /* Inputs on Neutral Canvas */
-    .stTextInput input, .stNumberInput input, .stSelectbox [data-baseweb="select"], .stTextArea textarea {
-        background-color: #FFFFFF !important;
-        border: 1px solid #CBD5E1 !important;
+    /* Inputs */
+    .stTextInput input, .stNumberInput input, .stSelectbox [data-baseweb="select"], .stTextArea textarea {{
+        background-color: var(--fs-surface) !important;
+        border: 1px solid var(--fs-border-strong) !important;
         border-radius: 7px !important;
-        color: #0F172A !important;
+        color: var(--fs-text) !important;
         font-size: 0.88rem !important;
         transition: border-color 0.15s ease, box-shadow 0.15s ease;
-    }
+    }}
 
-    .stTextInput input:focus, .stNumberInput input:focus, .stTextArea textarea:focus {
-        border-color: #1D4ED8 !important;
-        box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.12) !important;
-    }
+    .stTextInput input:focus, .stNumberInput input:focus, .stTextArea textarea:focus {{
+        border-color: var(--fs-accent) !important;
+        box-shadow: 0 0 0 3px {T["accent_soft"]} !important;
+    }}
 
     /* Secondary Buttons */
-    .stButton > button {
-        background: #FFFFFF !important;
-        color: #0F172A !important;
+    .stButton > button {{
+        background: var(--fs-surface) !important;
+        color: var(--fs-text) !important;
         border-radius: 7px !important;
         font-weight: 600 !important;
         font-size: 0.86rem !important;
-        border: 1px solid #CBD5E1 !important;
-        box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04) !important;
+        border: 1px solid var(--fs-border-strong) !important;
+        box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05) !important;
         transition: all 0.15s ease !important;
-    }
+    }}
 
-    .stButton > button:hover {
-        background: #F8FAFC !important;
-        border-color: #94A3B8 !important;
+    .stButton > button:hover {{
+        background: var(--fs-surface-alt) !important;
+        border-color: var(--fs-accent) !important;
         transform: translateY(-1px);
-    }
+    }}
 
-    /* Primary Form Submit Buttons (Cobalt) */
-    [data-testid="stFormSubmitButton"] > button {
-        background: #1D4ED8 !important;
+    /* Primary Form Submit Buttons (Teal-Sapphire) */
+    [data-testid="stFormSubmitButton"] > button {{
+        background: var(--fs-accent) !important;
         color: #FFFFFF !important;
-        border: 1px solid #1E40AF !important;
+        border: 1px solid var(--fs-accent-hover) !important;
         border-radius: 7px !important;
         font-weight: 600 !important;
         font-size: 0.88rem !important;
-        box-shadow: 0 2px 4px rgba(29, 78, 216, 0.2) !important;
+        box-shadow: 0 2px 6px rgba(15, 118, 110, 0.25) !important;
         transition: all 0.15s ease !important;
-    }
+    }}
 
-    [data-testid="stFormSubmitButton"] > button:hover {
-        background: #1E40AF !important;
-        border-color: #1E3A8A !important;
+    [data-testid="stFormSubmitButton"] > button:hover {{
+        background: var(--fs-accent-hover) !important;
         transform: translateY(-1px);
-    }
+    }}
 
     /* Dataframes & Expanders */
-    [data-testid="stDataFrame"] {
-        border: 1px solid #DCE3EC !important;
+    [data-testid="stDataFrame"] {{
+        border: 1px solid var(--fs-border) !important;
         border-radius: 8px !important;
         overflow: hidden;
-    }
-    [data-testid="stExpander"] {
-        background: #FFFFFF !important;
-        border: 1px solid #D5DCE6 !important;
+    }}
+    [data-testid="stExpander"] {{
+        background: var(--fs-surface) !important;
+        border: 1px solid var(--fs-border) !important;
         border-radius: 8px !important;
-    }
+    }}
 </style>
 """, unsafe_allow_html=True)
 
@@ -563,16 +612,16 @@ except Exception as e:
     st.error(f"Error loading model pipeline: {e}")
     st.stop()
 
-# Plotly theme helper
+# Plotly theme helper (Adaptive Day / Night)
 def apply_clean_theme(fig, title=None):
     fig.update_layout(
-        template="plotly_white",
-        paper_bgcolor="#FFFFFF",
-        plot_bgcolor="#FFFFFF",
-        font=dict(family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif", color="#475569", size=11),
+        template=T["plotly_template"],
+        paper_bgcolor=T["surface"],
+        plot_bgcolor=T["surface"],
+        font=dict(family="Plus Jakarta Sans, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif", color=T["text_muted"], size=11),
         title=dict(
             text=title or fig.layout.title.text or "",
-            font=dict(family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif", size=13, color="#0F172A")
+            font=dict(family="Plus Jakarta Sans, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif", size=13, color=T["text"])
         ),
         margin=dict(l=15, r=15, t=35, b=20),
         legend=dict(
@@ -581,32 +630,32 @@ def apply_clean_theme(fig, title=None):
             y=1.02,
             xanchor="right",
             x=1,
-            font=dict(size=11, color="#64748B")
+            font=dict(size=11, color=T["text_muted"])
         )
     )
-    fig.update_xaxes(showgrid=True, gridwidth=1, gridcolor="#F1F5F9", tickfont=dict(size=11, color="#64748B"))
-    fig.update_yaxes(showgrid=True, gridwidth=1, gridcolor="#F1F5F9", tickfont=dict(size=11, color="#64748B"))
+    fig.update_xaxes(showgrid=True, gridwidth=1, gridcolor=T["grid"], tickfont=dict(size=11, color=T["text_muted"]))
+    fig.update_yaxes(showgrid=True, gridwidth=1, gridcolor=T["grid"], tickfont=dict(size=11, color=T["text_muted"]))
     return fig
 
-# Standard Neutral Risk Gauge
+# Adaptive Risk Gauge
 def create_sleek_risk_gauge(score):
     fig = go.Figure(go.Indicator(
         mode="gauge+number",
         value=score,
         domain={'x': [0, 1], 'y': [0, 1]},
-        title={'text': "Composite Risk Index", 'font': {'size': 13, 'color': '#475569'}},
-        number={'suffix': "%", 'font': {'size': 34, 'color': '#0F172A', 'weight': 'bold'}},
+        title={'text': "Composite Risk Index", 'font': {'size': 13, 'color': T["text_muted"]}},
+        number={'suffix': "%", 'font': {'size': 34, 'color': T["text"], 'weight': 'bold'}},
         gauge={
-            'axis': {'range': [0, 100], 'tickwidth': 1, 'tickcolor': "#CBD5E1", 'tickfont': {'color': '#64748B'}},
-            'bar': {'color': "#2563EB", 'thickness': 0.28},
-            'bgcolor': "#FFFFFF",
+            'axis': {'range': [0, 100], 'tickwidth': 1, 'tickcolor': T["border_strong"], 'tickfont': {'color': T["text_muted"]}},
+            'bar': {'color': T["accent"], 'thickness': 0.28},
+            'bgcolor': T["surface"],
             'borderwidth': 1,
-            'bordercolor': "#CBD5E1",
+            'bordercolor': T["border_strong"],
             'steps': [
-                {'range': [0, 30], 'color': "rgba(16, 185, 129, 0.2)"},
-                {'range': [30, 60], 'color': "rgba(245, 158, 11, 0.2)"},
-                {'range': [60, 80], 'color': "rgba(249, 115, 22, 0.25)"},
-                {'range': [80, 100], 'color': "rgba(239, 68, 68, 0.3)"}
+                {'range': [0, 30], 'color': "rgba(16, 185, 129, 0.22)"},
+                {'range': [30, 60], 'color': "rgba(245, 158, 11, 0.22)"},
+                {'range': [60, 80], 'color': "rgba(249, 115, 22, 0.26)"},
+                {'range': [80, 100], 'color': "rgba(239, 68, 68, 0.32)"}
             ],
             'threshold': {
                 'line': {'color': "#DC2626", 'width': 3},
@@ -616,8 +665,8 @@ def create_sleek_risk_gauge(score):
         }
     ))
     fig.update_layout(
-        paper_bgcolor="#FFFFFF",
-        plot_bgcolor="#FFFFFF",
+        paper_bgcolor=T["surface"],
+        plot_bgcolor=T["surface"],
         height=240,
         margin=dict(l=20, r=20, t=35, b=15)
     )
@@ -633,6 +682,13 @@ if not st.session_state.authenticated:
         [data-testid="stSidebar"] { display: none !important; }
     </style>
     """, unsafe_allow_html=True)
+
+    _, top_toggle_col = st.columns([6.5, 1.3])
+    with top_toggle_col:
+        toggle_label = "☀️ Day Mode" if is_night else "🌙 Night Mode"
+        if st.button(toggle_label, key="auth_theme_toggle", use_container_width=True):
+            st.session_state.theme_mode = "Day" if is_night else "Night"
+            st.rerun()
 
     col_l, col_m, col_r = st.columns([1, 1.35, 1])
     
@@ -763,13 +819,24 @@ else:
     </div>
     """, unsafe_allow_html=True)
 
+    # Sidebar: Day / Night Mood Switcher
+    mood_c1, mood_c2 = st.sidebar.columns(2)
+    with mood_c1:
+        if st.button("☀️ Day", key="btn_day_mode", use_container_width=True, disabled=(not is_night)):
+            st.session_state.theme_mode = "Day"
+            st.rerun()
+    with mood_c2:
+        if st.button("🌙 Night", key="btn_night_mode", use_container_width=True, disabled=is_night):
+            st.session_state.theme_mode = "Night"
+            st.rerun()
+
     # Sidebar: User Profile & Controls
     st.sidebar.markdown(f"""
     <div class="auth-user-badge">
-        <div style="font-size: 0.7rem; font-weight: 700; color: #64748B; text-transform: uppercase; letter-spacing: 0.05em;">ACTIVE OPERATOR</div>
-        <div style="font-size: 0.95rem; font-weight: 700; color: #0F172A; margin-top: 2px;">{user['full_name']}</div>
-        <div style="font-size: 0.76rem; color: #2563EB; font-weight: 600;">{user['role']}</div>
-        <div style="display: flex; align-items: center; gap: 5px; margin-top: 6px; font-size: 0.72rem; color: #059669;">
+        <div style="font-size: 0.7rem; font-weight: 700; color: {T['text_muted']}; text-transform: uppercase; letter-spacing: 0.05em;">ACTIVE OPERATOR</div>
+        <div style="font-size: 0.95rem; font-weight: 700; color: {T['text']}; margin-top: 2px;">{user['full_name']}</div>
+        <div style="font-size: 0.76rem; color: {T['accent']}; font-weight: 600;">{user['role']}</div>
+        <div style="display: flex; align-items: center; gap: 5px; margin-top: 6px; font-size: 0.72rem; color: {T['emerald_text']};">
             <span class="status-dot"></span> Session Verified
         </div>
     </div>
@@ -805,11 +872,11 @@ else:
     )
 
     st.sidebar.markdown(f"""
-    <div style='background: #FFFFFF; border: 1px solid #CBD5E1; border-radius: 6px; padding: 10px 12px; margin-top: 12px; font-size: 0.78rem;'>
-        <div style='font-weight: 600; color: #334155; margin-bottom: 4px;'>Pipeline Configuration</div>
-        <div style='color: #64748B;'>• Isolation Forest (100 Trees)</div>
-        <div style='color: #64748B;'>• Local Outlier Factor (k=20)</div>
-        <div style='color: #059669; font-weight: 600; margin-top: 4px;'>● Active Ingestion Stream</div>
+    <div style='background: {T["surface"]}; border: 1px solid {T["border"]}; border-radius: 8px; padding: 10px 12px; margin-top: 12px; font-size: 0.78rem;'>
+        <div style='font-weight: 600; color: {T["text"]}; margin-bottom: 4px;'>Pipeline Configuration</div>
+        <div style='color: {T["text_muted"]};'>• Isolation Forest (100 Trees)</div>
+        <div style='color: {T["text_muted"]};'>• Local Outlier Factor (k=20)</div>
+        <div style='color: {T["emerald_text"]}; font-weight: 600; margin-top: 4px;'>● Active Ingestion Stream</div>
     </div>
     """, unsafe_allow_html=True)
 
@@ -983,14 +1050,14 @@ else:
                 fig_ct = px.imshow(
                     ct,
                     text_auto=True,
-                    color_continuous_scale=[[0, '#F8FAFC'], [0.5, '#BFDBFE'], [1, '#2563EB']],
+                    color_continuous_scale=[[0, T["surface_alt"]], [0.5, '#99F6E4' if not is_night else '#115E59'], [1, T["accent"]]],
                     labels=dict(x="Local Outlier Factor (LOF)", y="Isolation Forest", color="Count")
                 )
                 apply_clean_theme(fig_ct)
                 fig_ct.update_layout(height=265, coloraxis_showscale=False)
                 st.plotly_chart(fig_ct, use_container_width=True)
                 
-                st.markdown(f"<div style='font-size: 0.82rem; color: #475569; text-align: center;'><b>Model Consensus Rate:</b> {agreement_pct:.1f}% ({agreement_cases:,} / {total_cases:,} transactions)</div>", unsafe_allow_html=True)
+                st.markdown(f"<div style='font-size: 0.82rem; color: {T['text_muted']}; text-align: center;'><b>Model Consensus Rate:</b> {agreement_pct:.1f}% ({agreement_cases:,} / {total_cases:,} transactions)</div>", unsafe_allow_html=True)
                 st.markdown("</div>", unsafe_allow_html=True)
 
             # SECTION 2: CHANNEL & DEMOGRAPHIC RISK CONCENTRATION
@@ -1079,11 +1146,11 @@ else:
                     scope='usa'
                 )
                 fig_map.update_geos(
-                    bgcolor="#FFFFFF",
-                    lakecolor="#F1F4F9",
-                    landcolor="#F8FAFC",
-                    subunitcolor="#E2E8F0",
-                    countrycolor="#CBD5E1",
+                    bgcolor=T["surface"],
+                    lakecolor=T["geo_lake"],
+                    landcolor=T["geo_land"],
+                    subunitcolor=T["geo_sub"],
+                    countrycolor=T["border_strong"],
                     showsubunits=True,
                     showlakes=True
                 )
