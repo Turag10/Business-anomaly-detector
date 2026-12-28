@@ -5,7 +5,13 @@
   <img src="assets/logo.jpg" alt="FinShield Logo" width="160" />
   <br>
   <em>Intelligent Transaction Defense &amp; Anomaly Intelligence</em>
+  <br><br>
+  <a href="https://finsheild.streamlit.app">
+    <img src="https://img.shields.io/badge/Live%20Demo-FinShield%20App-2563EB?style=for-the-badge&logo=streamlit&logoColor=white" alt="Live Demo" />
+  </a>
 </p>
+
+**Live Website:** [https://finsheild.streamlit.app](https://finsheild.streamlit.app)
 
 ## Overview
 
