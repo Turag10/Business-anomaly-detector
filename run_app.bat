@@ -19,7 +19,7 @@ if not exist ".venv\Scripts\python.exe" (
     exit /b
 )
 
-if "%choice%"=="1" (
+if "%choice%"=="1" ( 
     echo.
     echo Starting FinShield Web Dashboard at http://localhost:8501 ...
     start "" "http://localhost:8501"

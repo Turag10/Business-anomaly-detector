@@ -53,22 +53,41 @@ st.set_page_config(
     initial_sidebar_state="expanded"
 )
 
-# Standard Enterprise Light Neutral Gray Design System with Auth Animations
+# FinShield Enterprise Light Neutral Gray Design System
 st.markdown("""
 <style>
+    @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
     /* Base Typography & Canvas */
     html, body, [class*="css"] {
-        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-    }
-    
-    code, pre, .mono {
-        font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace !important;
+        font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        -webkit-font-smoothing: antialiased;
     }
 
-    /* Soft Neutral Gray Canvas */
+    code, pre, .mono {
+        font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace !important;
+    }
+
+    /* Hide Default Streamlit Chrome for Bespoke SaaS Feel */
+    #MainMenu { visibility: hidden; }
+    footer { visibility: hidden; }
+    [data-testid="stHeader"] {
+        background: rgba(238, 241, 246, 0.85) !important;
+        backdrop-filter: blur(8px);
+        border-bottom: 1px solid #DCE3EC;
+    }
+    .block-container {
+        padding-top: 2.1rem !important;
+        padding-bottom: 2.5rem !important;
+        max-width: 1420px;
+    }
+
+    /* Soft Neutral Gray Canvas with Subtle Architectural Dot-Grid */
     .stApp {
-        background-color: #F1F4F9 !important;
-        color: #1E293B !important;
+        background-color: #EEF1F6 !important;
+        background-image: radial-gradient(#D5DCE6 0.85px, transparent 0.85px) !important;
+        background-size: 22px 22px !important;
+        color: #0F172A !important;
     }
 
     /* ----------------------------------------------------------------- */
@@ -77,7 +96,7 @@ st.markdown("""
     @keyframes authCardEntrance {
         0% {
             opacity: 0;
-            transform: translateY(22px) scale(0.985);
+            transform: translateY(18px) scale(0.985);
         }
         100% {
             opacity: 1;
@@ -86,120 +105,120 @@ st.markdown("""
     }
 
     @keyframes shieldBob {
-        0%, 100% {
-            transform: translateY(0);
-        }
-        50% {
-            transform: translateY(-4px);
-        }
-    }
-
-    @keyframes scanLaser {
-        0% {
-            left: -120%;
-        }
-        50% {
-            left: 120%;
-        }
-        100% {
-            left: -120%;
-        }
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-4px); }
     }
 
     @keyframes pulseRingSoft {
-        0% {
-            box-shadow: 0 0 0 0 rgba(37, 99, 235, 0.25);
-        }
-        70% {
-            box-shadow: 0 0 0 10px rgba(37, 99, 235, 0);
-        }
-        100% {
-            box-shadow: 0 0 0 0 rgba(37, 99, 235, 0);
-        }
+        0% { box-shadow: 0 0 0 0 rgba(29, 78, 216, 0.22); }
+        70% { box-shadow: 0 0 0 10px rgba(29, 78, 216, 0); }
+        100% { box-shadow: 0 0 0 0 rgba(29, 78, 216, 0); }
+    }
+
+    @keyframes livePulse {
+        0%, 100% { opacity: 1; transform: scale(1); }
+        50% { opacity: 0.55; transform: scale(0.9); }
     }
 
     .auth-card-wrapper {
         animation: authCardEntrance 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
         background: #FFFFFF;
-        border: 1px solid #D8E1EC;
-        border-radius: 12px;
-        padding: 30px 34px;
-        box-shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.07);
-        max-width: 480px;
-        margin: 20px auto 30px auto;
+        border: 1px solid #D5DCE6;
+        border-top: 3px solid #1D4ED8;
+        border-radius: 14px;
+        padding: 32px 36px 26px 36px;
+        box-shadow: 0 10px 30px -6px rgba(15, 23, 42, 0.08), 0 2px 6px rgba(15, 23, 42, 0.04);
+        max-width: 490px;
+        margin: 18px auto 24px auto;
     }
 
     .auth-logo-badge {
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        width: 76px;
-        height: 76px;
-        border-radius: 18px;
-        background: #FFFFFF;
-        border: 1px solid #BFDBFE;
+        width: 74px;
+        height: 74px;
+        border-radius: 16px;
+        background: #F8FAFC;
+        border: 1px solid #CBD5E1;
         margin-bottom: 12px;
         position: relative;
         overflow: hidden;
-        box-shadow: 0 4px 16px rgba(37, 99, 235, 0.12);
+        box-shadow: 0 4px 14px rgba(29, 78, 216, 0.12);
         animation: shieldBob 3.6s ease-in-out infinite, pulseRingSoft 3s infinite;
     }
 
     .auth-logo-badge img {
-        width: 58px;
-        height: 58px;
+        width: 56px;
+        height: 56px;
         object-fit: contain;
         display: block;
     }
 
     .auth-brand-name {
-        font-size: 1.65rem;
+        font-size: 1.7rem;
         font-weight: 800;
         color: #0F172A;
         margin: 0;
-        letter-spacing: -0.02em;
+        letter-spacing: -0.025em;
         line-height: 1.15;
     }
 
     .auth-tagline {
-        font-size: 0.82rem;
+        font-size: 0.76rem;
         font-weight: 700;
-        color: #2563EB;
+        color: #1D4ED8;
         text-transform: uppercase;
-        letter-spacing: 0.04em;
-        margin-top: 4px;
-        margin-bottom: 4px;
+        letter-spacing: 0.07em;
+        margin-top: 5px;
+        margin-bottom: 6px;
     }
 
     .auth-subtitle {
         color: #64748B;
-        font-size: 0.84rem;
+        font-size: 0.85rem;
         margin-top: 2px;
-        margin-bottom: 16px;
+        margin-bottom: 14px;
+        line-height: 1.4;
+    }
+
+    .auth-security-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        background: #F1F5F9;
+        border: 1px solid #E2E8F0;
+        border-radius: 999px;
+        padding: 4px 11px;
+        font-size: 0.72rem;
+        font-weight: 600;
+        color: #475569;
+        margin-bottom: 12px;
     }
 
     .auth-user-badge {
         background: #FFFFFF;
-        border: 1px solid #CBD5E1;
-        border-radius: 8px;
-        padding: 10px 14px;
-        margin-bottom: 12px;
-        box-shadow: 0 1px 2px rgba(0,0,0,0.03);
+        border: 1px solid #D5DCE6;
+        border-radius: 10px;
+        padding: 11px 14px;
+        margin-bottom: 10px;
+        box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
     }
 
     .sidebar-brand-card {
         background: #FFFFFF;
-        border: 1px solid #CBD5E1;
-        border-radius: 8px;
-        padding: 12px 14px;
+        border: 1px solid #D5DCE6;
+        border-top: 3px solid #1D4ED8;
+        border-radius: 10px;
+        padding: 13px 14px;
         margin-bottom: 12px;
-        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+        box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
     }
 
     .sidebar-brand-header {
         display: flex;
         align-items: center;
-        gap: 12px;
+        gap: 11px;
     }
 
     .sidebar-brand-img {
@@ -207,8 +226,7 @@ st.markdown("""
         height: 38px;
         object-fit: contain;
         border-radius: 8px;
-        background: #FFFFFF;
-        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+        background: #F8FAFC;
         border: 1px solid #E2E8F0;
         padding: 2px;
         flex-shrink: 0;
@@ -223,21 +241,22 @@ st.markdown("""
     }
 
     .sidebar-brand-badge {
-        font-size: 0.64rem;
+        font-size: 0.63rem;
         font-weight: 700;
-        color: #2563EB;
-        letter-spacing: 0.06em;
+        color: #1D4ED8;
+        letter-spacing: 0.07em;
         text-transform: uppercase;
+        margin-top: 2px;
     }
 
     .sidebar-brand-tagline {
         font-size: 0.72rem;
         font-weight: 500;
         color: #64748B;
-        margin-top: 8px;
+        margin-top: 9px;
         line-height: 1.35;
         border-top: 1px solid #F1F5F9;
-        padding-top: 6px;
+        padding-top: 7px;
     }
 
     /* ----------------------------------------------------------------- */
@@ -245,8 +264,8 @@ st.markdown("""
     /* ----------------------------------------------------------------- */
     .op-header {
         background: #FFFFFF;
-        border: 1px solid #E2E8F0;
-        border-radius: 8px;
+        border: 1px solid #D5DCE6;
+        border-radius: 10px;
         padding: 18px 22px;
         margin-bottom: 18px;
         display: flex;
@@ -254,30 +273,30 @@ st.markdown("""
         align-items: center;
         flex-wrap: wrap;
         gap: 12px;
-        box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
+        box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04), 0 4px 12px rgba(15, 23, 42, 0.02);
     }
-    
+
     .op-breadcrumb {
-        font-size: 0.75rem;
-        font-weight: 600;
-        color: #64748B;
+        font-size: 0.72rem;
+        font-weight: 700;
+        color: #1D4ED8;
         text-transform: uppercase;
-        letter-spacing: 0.04em;
+        letter-spacing: 0.06em;
         margin-bottom: 3px;
     }
 
     .op-title {
-        font-size: 1.55rem;
-        font-weight: 700;
+        font-size: 1.48rem;
+        font-weight: 800;
         color: #0F172A;
         margin: 0;
-        letter-spacing: -0.01em;
+        letter-spacing: -0.02em;
         line-height: 1.2;
     }
 
     .op-subtitle {
         color: #64748B;
-        font-size: 0.88rem;
+        font-size: 0.86rem;
         margin-top: 3px;
         margin-bottom: 0;
     }
@@ -285,13 +304,13 @@ st.markdown("""
     .op-status-badge {
         display: inline-flex;
         align-items: center;
-        gap: 6px;
+        gap: 7px;
         background: #F8FAFC;
-        border: 1px solid #E2E8F0;
-        border-radius: 6px;
-        padding: 6px 12px;
-        font-size: 0.8rem;
-        font-weight: 500;
+        border: 1px solid #DCE3EC;
+        border-radius: 999px;
+        padding: 6px 13px;
+        font-size: 0.78rem;
+        font-weight: 600;
         color: #334155;
     }
 
@@ -301,6 +320,7 @@ st.markdown("""
         background: #059669;
         border-radius: 50%;
         display: inline-block;
+        animation: livePulse 2.2s ease-in-out infinite;
     }
 
     /* Standard 4-Metric Grid */
@@ -312,55 +332,60 @@ st.markdown("""
     }
 
     @media (max-width: 1100px) {
-        .metric-grid-4 {
-            grid-template-columns: repeat(2, 1fr);
-        }
+        .metric-grid-4 { grid-template-columns: repeat(2, 1fr); }
     }
 
     @media (max-width: 640px) {
-        .metric-grid-4 {
-            grid-template-columns: 1fr;
-        }
+        .metric-grid-4 { grid-template-columns: 1fr; }
     }
 
     .op-card {
         background: #FFFFFF;
-        border: 1px solid #E2E8F0;
-        border-radius: 8px;
+        border: 1px solid #D5DCE6;
+        border-top: 3px solid #94A3B8;
+        border-radius: 10px;
         padding: 16px 20px;
-        box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
+        box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
         display: flex;
         flex-direction: column;
         justify-content: space-between;
+        transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
     }
 
     .op-card:hover {
+        transform: translateY(-1px);
         border-color: #CBD5E1;
-        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+        box-shadow: 0 6px 16px -4px rgba(15, 23, 42, 0.07);
     }
 
+    .op-card.accent-cobalt { border-top-color: #1D4ED8; }
+    .op-card.accent-amber  { border-top-color: #D97706; }
+    .op-card.accent-crimson{ border-top-color: #DC2626; }
+    .op-card.accent-slate  { border-top-color: #334155; }
+
     .op-card-label {
-        font-size: 0.74rem;
-        font-weight: 600;
+        font-size: 0.72rem;
+        font-weight: 700;
         color: #64748B;
         text-transform: uppercase;
-        letter-spacing: 0.04em;
-        margin-bottom: 4px;
+        letter-spacing: 0.05em;
+        margin-bottom: 6px;
     }
 
     .op-card-val {
-        font-size: 1.75rem;
-        font-weight: 700;
+        font-size: 1.8rem;
+        font-weight: 800;
         color: #0F172A;
-        line-height: 1.2;
+        line-height: 1.15;
+        letter-spacing: -0.02em;
         font-feature-settings: "tnum";
         font-variant-numeric: tabular-nums;
     }
 
     .op-card-context {
-        font-size: 0.8rem;
+        font-size: 0.78rem;
         color: #64748B;
-        margin-top: 5px;
+        margin-top: 7px;
         white-space: nowrap;
         overflow: hidden;
         text-overflow: ellipsis;
@@ -369,18 +394,19 @@ st.markdown("""
     /* Clean Card Container for Plots */
     .panel-box {
         background: #FFFFFF;
-        border: 1px solid #E2E8F0;
-        border-radius: 8px;
-        padding: 16px 18px;
+        border: 1px solid #D5DCE6;
+        border-radius: 10px;
+        padding: 18px 20px;
         margin-bottom: 16px;
-        box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
+        box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
     }
 
     .panel-title {
-        font-size: 0.95rem;
-        font-weight: 600;
+        font-size: 0.96rem;
+        font-weight: 700;
         color: #0F172A;
         margin-bottom: 2px;
+        letter-spacing: -0.01em;
     }
 
     .panel-desc {
@@ -389,43 +415,122 @@ st.markdown("""
         margin-bottom: 12px;
     }
 
-    /* Standard Sidebar */
+    /* Bespoke Sidebar */
     [data-testid="stSidebar"] {
-        background-color: #E2E8F0 !important;
+        background-color: #E4E8F0 !important;
         border-right: 1px solid #CBD5E1 !important;
     }
 
+    /* Custom Pill Navigation inside Sidebar */
+    [data-testid="stSidebar"] div[role="radiogroup"] {
+        gap: 4px;
+    }
+    [data-testid="stSidebar"] div[role="radiogroup"] label {
+        background: transparent;
+        border: 1px solid transparent;
+        border-radius: 8px;
+        padding: 7px 10px;
+        margin-bottom: 2px;
+        transition: all 0.15s ease;
+    }
+    [data-testid="stSidebar"] div[role="radiogroup"] label:hover {
+        background: rgba(255, 255, 255, 0.65);
+        border-color: #CBD5E1;
+    }
+    [data-testid="stSidebar"] div[role="radiogroup"] label:has(input:checked) {
+        background: #FFFFFF !important;
+        border: 1px solid #CBD5E1 !important;
+        border-left: 3px solid #1D4ED8 !important;
+        box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+        font-weight: 600;
+    }
+
+    /* Segmented Tabs */
+    .stTabs [data-baseweb="tab-list"] {
+        background: #F1F5F9;
+        padding: 4px;
+        border-radius: 8px;
+        border: 1px solid #E2E8F0;
+        gap: 4px;
+    }
+    .stTabs [data-baseweb="tab"] {
+        border-radius: 6px !important;
+        padding: 6px 14px !important;
+        font-weight: 600 !important;
+        font-size: 0.85rem !important;
+        color: #475569 !important;
+        border: none !important;
+    }
+    .stTabs [aria-selected="true"] {
+        background: #FFFFFF !important;
+        color: #0F172A !important;
+        box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06) !important;
+    }
+    .stTabs [data-baseweb="tab-highlight"] {
+        display: none !important;
+    }
+
     /* Inputs on Neutral Canvas */
-    .stTextInput input, .stNumberInput input, .stSelectbox [data-baseweb="select"] {
+    .stTextInput input, .stNumberInput input, .stSelectbox [data-baseweb="select"], .stTextArea textarea {
         background-color: #FFFFFF !important;
         border: 1px solid #CBD5E1 !important;
-        border-radius: 6px !important;
+        border-radius: 7px !important;
         color: #0F172A !important;
         font-size: 0.88rem !important;
         transition: border-color 0.15s ease, box-shadow 0.15s ease;
     }
-    
-    .stTextInput input:focus, .stNumberInput input:focus {
-        border-color: #2563EB !important;
-        box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.12) !important;
+
+    .stTextInput input:focus, .stNumberInput input:focus, .stTextArea textarea:focus {
+        border-color: #1D4ED8 !important;
+        box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.12) !important;
     }
 
-    /* Standard Buttons */
+    /* Secondary Buttons */
     .stButton > button {
         background: #FFFFFF !important;
         color: #0F172A !important;
-        border-radius: 6px !important;
+        border-radius: 7px !important;
         font-weight: 600 !important;
-        font-size: 0.88rem !important;
+        font-size: 0.86rem !important;
         border: 1px solid #CBD5E1 !important;
-        box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04) !important;
+        box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04) !important;
         transition: all 0.15s ease !important;
     }
 
     .stButton > button:hover {
         background: #F8FAFC !important;
         border-color: #94A3B8 !important;
-        color: #0F172A !important;
+        transform: translateY(-1px);
+    }
+
+    /* Primary Form Submit Buttons (Cobalt) */
+    [data-testid="stFormSubmitButton"] > button {
+        background: #1D4ED8 !important;
+        color: #FFFFFF !important;
+        border: 1px solid #1E40AF !important;
+        border-radius: 7px !important;
+        font-weight: 600 !important;
+        font-size: 0.88rem !important;
+        box-shadow: 0 2px 4px rgba(29, 78, 216, 0.2) !important;
+        transition: all 0.15s ease !important;
+    }
+
+    [data-testid="stFormSubmitButton"] > button:hover {
+        background: #1E40AF !important;
+        border-color: #1E3A8A !important;
+        transform: translateY(-1px);
+    }
+
+    /* Dataframes & Expanders */
+    [data-testid="stDataFrame"] {
+        border: 1px solid #DCE3EC !important;
+        border-radius: 8px !important;
+        overflow: hidden;
+    }
+    [data-testid="stExpander"] {
+        background: #FFFFFF !important;
+        border: 1px solid #D5DCE6 !important;
+        border-radius: 8px !important;
     }
 </style>
 """, unsafe_allow_html=True)
@@ -540,6 +645,9 @@ if not st.session_state.authenticated:
                 </div>
                 <h1 class="auth-brand-name">FinShield</h1>
                 <div class="auth-tagline">Autonomous Financial Anomaly Surveillance</div>
+                <div class="auth-security-pill">
+                    <span class="status-dot"></span> Encrypted Enclave &bull; PBKDF2 Auth
+                </div>
                 <p class="auth-subtitle">Verify investigator credentials to access banking anomaly intelligence</p>
             </div>
         """, unsafe_allow_html=True)
@@ -800,22 +908,22 @@ else:
 
             st.markdown(f"""
             <div class="metric-grid-4">
-                <div class="op-card">
+                <div class="op-card accent-cobalt">
                     <div class="op-card-label">TOTAL TRANSACTIONS</div>
                     <div class="op-card-val">{total_tx:,}</div>
                     <div class="op-card-context">{total_accounts:,} accounts evaluated</div>
                 </div>
-                <div class="op-card">
+                <div class="op-card accent-amber">
                     <div class="op-card-label">ANOMALIES FLAGGED</div>
-                    <div class="op-card-val" style="color: #D97706;">{flagged_count:,}</div>
+                    <div class="op-card-val" style="color: #B45309;">{flagged_count:,}</div>
                     <div class="op-card-context">{flagged_rate:.1f}% portfolio review rate</div>
                 </div>
-                <div class="op-card">
+                <div class="op-card accent-crimson">
                     <div class="op-card-label">DUAL-MODEL CONSENSUS</div>
                     <div class="op-card-val" style="color: #DC2626;">{both_count:,}</div>
-                    <div class="op-card-context">Both IsoForest & LOF agreed</div>
+                    <div class="op-card-context">Both IsoForest &amp; LOF agreed</div>
                 </div>
-                <div class="op-card">
+                <div class="op-card accent-slate">
                     <div class="op-card-label">HIGH-RISK EXPOSURE</div>
                     <div class="op-card-val">${high_risk_volume:,.0f}</div>
                     <div class="op-card-context">Cumulative flagged volume</div>
