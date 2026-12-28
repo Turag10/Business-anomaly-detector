@@ -312,6 +312,62 @@ st.markdown(f"""
     /* ----------------------------------------------------------------- */
     /* DASHBOARD ELEMENTS                                                */
     /* ----------------------------------------------------------------- */
+    /* Top Website Header Bar */
+    .top-utility-bar {{
+        background: var(--fs-surface);
+        border: 1px solid var(--fs-border);
+        border-radius: 10px;
+        padding: 10px 16px;
+        margin-bottom: 14px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+    }}
+
+    .top-bar-brand {{
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }}
+
+    .top-bar-right {{
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        gap: 8px;
+        flex-wrap: wrap;
+    }}
+
+    .top-chip {{
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        background: var(--fs-surface-alt);
+        border: 1px solid var(--fs-border);
+        border-radius: 999px;
+        padding: 5px 12px;
+        font-size: 0.78rem;
+        font-weight: 600;
+        color: var(--fs-text);
+        white-space: nowrap;
+    }}
+
+    .top-chip-verified {{
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        background: rgba(16, 185, 129, 0.12);
+        border: 1px solid rgba(16, 185, 129, 0.30);
+        border-radius: 999px;
+        padding: 5px 11px;
+        font-size: 0.75rem;
+        font-weight: 700;
+        color: {T["emerald_text"]};
+        white-space: nowrap;
+    }}
+
     .op-header {{
         background: var(--fs-surface);
         border: 1px solid var(--fs-border);
@@ -683,10 +739,11 @@ if not st.session_state.authenticated:
     </style>
     """, unsafe_allow_html=True)
 
-    _, top_toggle_col = st.columns([6.5, 1.3])
+    _, top_toggle_col = st.columns([11, 1])
     with top_toggle_col:
-        toggle_label = "☀️ Day Mode" if is_night else "🌙 Night Mode"
-        if st.button(toggle_label, key="auth_theme_toggle", use_container_width=True):
+        toggle_icon = "☀️" if is_night else "🌙"
+        toggle_tip = "Switch to Day Mode" if is_night else "Switch to Night Mode"
+        if st.button(toggle_icon, key="auth_theme_toggle", help=toggle_tip, use_container_width=True):
             st.session_state.theme_mode = "Day" if is_night else "Night"
             st.rerun()
 
@@ -819,35 +876,7 @@ else:
     </div>
     """, unsafe_allow_html=True)
 
-    # Sidebar: Day / Night Mood Switcher
-    mood_c1, mood_c2 = st.sidebar.columns(2)
-    with mood_c1:
-        if st.button("☀️ Day", key="btn_day_mode", use_container_width=True, disabled=(not is_night)):
-            st.session_state.theme_mode = "Day"
-            st.rerun()
-    with mood_c2:
-        if st.button("🌙 Night", key="btn_night_mode", use_container_width=True, disabled=is_night):
-            st.session_state.theme_mode = "Night"
-            st.rerun()
-
-    # Sidebar: User Profile & Controls
-    st.sidebar.markdown(f"""
-    <div class="auth-user-badge">
-        <div style="font-size: 0.7rem; font-weight: 700; color: {T['text_muted']}; text-transform: uppercase; letter-spacing: 0.05em;">ACTIVE OPERATOR</div>
-        <div style="font-size: 0.95rem; font-weight: 700; color: {T['text']}; margin-top: 2px;">{user['full_name']}</div>
-        <div style="font-size: 0.76rem; color: {T['accent']}; font-weight: 600;">{user['role']}</div>
-        <div style="display: flex; align-items: center; gap: 5px; margin-top: 6px; font-size: 0.72rem; color: {T['emerald_text']};">
-            <span class="status-dot"></span> Session Verified
-        </div>
-    </div>
-    """, unsafe_allow_html=True)
-
-    if st.sidebar.button("🚪 Sign Out", use_container_width=True):
-        st.session_state.authenticated = False
-        st.session_state.user = None
-        st.rerun()
-
-    st.sidebar.markdown("<div style='height: 6px;'></div>", unsafe_allow_html=True)
+    st.sidebar.markdown("<div style='height: 4px;'></div>", unsafe_allow_html=True)
 
     nav = st.sidebar.radio(
         "NAVIGATION",
@@ -880,6 +909,39 @@ else:
     </div>
     """, unsafe_allow_html=True)
 
+    # Top Website Header Bar (Right Corner: Session Verified, Operator Icon, Day/Night Icon, Logout)
+    hdr_left, hdr_info, hdr_theme, hdr_logout = st.columns([4.4, 4.4, 0.75, 1.25], vertical_alignment="center")
+    with hdr_left:
+        st.markdown(f"""
+        <div class="top-bar-brand">
+            <img src="data:image/jpeg;base64,{LOGO_B64}" style="width: 30px; height: 30px; object-fit: contain; border-radius: 6px; background: #FFFFFF; border: 1px solid {T['border']}; padding: 2px;" alt="FinShield" />
+            <div>
+                <div style="font-size: 0.95rem; font-weight: 800; color: {T['text']}; line-height: 1.1;">FinShield Console</div>
+                <div style="font-size: 0.70rem; color: {T['text_muted']};">Autonomous Financial Anomaly Surveillance</div>
+            </div>
+        </div>
+        """, unsafe_allow_html=True)
+    with hdr_info:
+        st.markdown(f"""
+        <div class="top-bar-right">
+            <span class="top-chip-verified"><span class="status-dot"></span> Session Verified</span>
+            <span class="top-chip" title="{user['role']}">👤 {user['username']}</span>
+        </div>
+        """, unsafe_allow_html=True)
+    with hdr_theme:
+        theme_icon = "☀️" if is_night else "🌙"
+        theme_help = "Switch to Day Mode" if is_night else "Switch to Night Mode"
+        if st.button(theme_icon, key="hdr_theme_toggle", help=theme_help, use_container_width=True):
+            st.session_state.theme_mode = "Day" if is_night else "Night"
+            st.rerun()
+    with hdr_logout:
+        if st.button("↪ Logout", key="hdr_logout_btn", help="Sign out of current session", use_container_width=True):
+            st.session_state.authenticated = False
+            st.session_state.user = None
+            st.rerun()
+
+    st.markdown(f"<hr style='margin: 6px 0 14px 0; border: none; border-top: 1px solid {T['border']};' />", unsafe_allow_html=True)
+
     # -------------------------------------------------------------
     # PAGE 1: SURVEILLANCE & ANOMALY OVERVIEW
     # -------------------------------------------------------------
@@ -900,7 +962,7 @@ else:
                     <span class="status-dot"></span> Surveillance Active
                 </div>
                 <div class="op-status-badge">
-                    Operator: {user['full_name']}
+                    ID: {user['username']}
                 </div>
             </div>
         </div>
@@ -1213,7 +1275,7 @@ else:
                 </div>
             </div>
             <div class="op-status-badge">
-                Operator: {user['full_name']}
+                ID: {user['username']}
             </div>
         </div>
         """, unsafe_allow_html=True)
@@ -1443,7 +1505,7 @@ else:
                 </div>
             </div>
             <div class="op-status-badge">
-                Operator: {user['full_name']}
+                ID: {user['username']}
             </div>
         </div>
         """, unsafe_allow_html=True)
@@ -1571,7 +1633,7 @@ else:
                 </div>
             </div>
             <div class="op-status-badge">
-                Operator: {user['full_name']}
+                ID: {user['username']}
             </div>
         </div>
         """, unsafe_allow_html=True)
@@ -1636,7 +1698,7 @@ else:
                 </div>
             </div>
             <div class="op-status-badge">
-                Operator: {user['full_name']}
+                ID: {user['username']}
             </div>
         </div>
         """, unsafe_allow_html=True)
