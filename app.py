@@ -953,7 +953,7 @@ else:
             <div style="display: flex; align-items: center; gap: 14px;">
                 <img src="data:image/jpeg;base64,{LOGO_B64}" style="width: 46px; height: 46px; object-fit: contain; border-radius: 8px; border: 1px solid #E2E8F0; background: #FFFFFF; padding: 2px;" alt="FinShield" />
                 <div>
-                    <div class="op-breadcrumb">FinShield / Anomaly Surveillance / Command Overview</div>
+                    <div class="op-breadcrumb">FinShield - Anomaly Surveillance</div>
                     <h1 class="op-title">Surveillance Command &amp; Heat Matrix</h1>
                     <p class="op-subtitle">Autonomous Financial Anomaly Surveillance &amp; Dual-Model Behavioral Fraud Intelligence.</p>
                 </div>
