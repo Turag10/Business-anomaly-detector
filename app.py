@@ -729,6 +729,25 @@ def create_sleek_risk_gauge(score):
     )
     return fig
 
+def render_confusion_matrix_figure(y_row, y_col, row_label, col_label, height=265):
+    """Build a 2x2 confusion / agreement heatmap and return (fig, agreement_count, total_count)."""
+    ct = pd.crosstab(
+        pd.Series(y_row, name=row_label),
+        pd.Series(y_col, name=col_label),
+    )
+    total_cases = int(ct.values.sum())
+    common_labels = [lbl for lbl in ct.index if lbl in ct.columns]
+    agreement_cases = int(sum(ct.loc[lbl, lbl] for lbl in common_labels))
+    fig_ct = px.imshow(
+        ct,
+        text_auto=True,
+        color_continuous_scale=[[0, T["surface_alt"]], [0.5, '#93C5FD' if not is_night else '#1D4ED8'], [1, T["accent"]]],
+        labels=dict(x=col_label, y=row_label, color="Count")
+    )
+    apply_clean_theme(fig_ct)
+    fig_ct.update_layout(height=height, coloraxis_showscale=False)
+    return fig_ct, agreement_cases, total_cases
+
 # =============================================================================
 # AUTHENTICATION PORTAL (UNAUTHENTICATED STATE)
 # =============================================================================
@@ -1099,28 +1118,21 @@ else:
             with sec1_c2:
                 st.markdown("""
                 <div class="panel-box">
-                    <div class="panel-title">Detection Consensus Matrix (Agreement Rate)</div>
-                    <div class="panel-desc">Compares Isolation Forest decisions against Local Outlier Factor density classifications.</div>
+                    <div class="panel-title">Cross-Model Confusion &amp; Consensus Matrix</div>
+                    <div class="panel-desc">2×2 confusion matrix comparing Isolation Forest predictions against Local Outlier Factor density classifications.</div>
                 """, unsafe_allow_html=True)
 
-                ct = pd.crosstab(filtered_df['iso_anomaly'], filtered_df['lof_anomaly'])
-                total_cases = len(filtered_df)
-                agreement_cases = (
-                    (filtered_df['iso_anomaly'] == filtered_df['lof_anomaly']).sum()
+                fig_ct, agreement_cases, total_cases = render_confusion_matrix_figure(
+                    filtered_df['iso_anomaly'],
+                    filtered_df['lof_anomaly'],
+                    "Isolation Forest",
+                    "Local Outlier Factor (LOF)",
+                    height=265,
                 )
                 agreement_pct = (agreement_cases / total_cases * 100) if total_cases > 0 else 100.0
-
-                fig_ct = px.imshow(
-                    ct,
-                    text_auto=True,
-                    color_continuous_scale=[[0, T["surface_alt"]], [0.5, '#93C5FD' if not is_night else '#1D4ED8'], [1, T["accent"]]],
-                    labels=dict(x="Local Outlier Factor (LOF)", y="Isolation Forest", color="Count")
-                )
-                apply_clean_theme(fig_ct)
-                fig_ct.update_layout(height=265, coloraxis_showscale=False)
                 st.plotly_chart(fig_ct, use_container_width=True)
                 
-                st.markdown(f"<div style='font-size: 0.82rem; color: {T['text_muted']}; text-align: center;'><b>Model Consensus Rate:</b> {agreement_pct:.1f}% ({agreement_cases:,} / {total_cases:,} transactions)</div>", unsafe_allow_html=True)
+                st.markdown(f"<div style='font-size: 0.82rem; color: {T['text_muted']}; text-align: center;'><b>Model Agreement Rate:</b> {agreement_pct:.1f}% ({agreement_cases:,} / {total_cases:,} transactions)</div>", unsafe_allow_html=True)
                 st.markdown("</div>", unsafe_allow_html=True)
 
             # SECTION 2: CHANNEL & DEMOGRAPHIC RISK CONCENTRATION
@@ -1610,6 +1622,40 @@ else:
 
                 st.dataframe(filtered_df, use_container_width=True, hide_index=True)
 
+                # Confusion Matrix for Audited Batch
+                st.markdown("<div style='height: 10px;'></div>", unsafe_allow_html=True)
+                label_candidates = [c for c in res_df.columns if c.strip().lower() in {"is_fraud", "fraud", "isfraud", "label", "target", "class", "anomaly"}]
+                if label_candidates:
+                    lbl_col = label_candidates[0]
+                    raw_actual = res_df[lbl_col].astype(str).str.strip().str.lower()
+                    actual_bin = np.where(raw_actual.isin({"1", "true", "fraud", "anomaly", "yes"}), "Anomaly", "Normal")
+                    pred_bin = np.where(res_df['Audit_Verdict'] != 'NORMAL', "Anomaly", "Normal")
+                    cm_fig, cm_agree, cm_total = render_confusion_matrix_figure(
+                        actual_bin, pred_bin, f"Actual ({lbl_col})", "Predicted (Ensemble)", height=270
+                    )
+                    tp = int(((actual_bin == "Anomaly") & (pred_bin == "Anomaly")).sum())
+                    fp = int(((actual_bin == "Normal") & (pred_bin == "Anomaly")).sum())
+                    fn = int(((actual_bin == "Anomaly") & (pred_bin == "Normal")).sum())
+                    prec = tp / (tp + fp) if (tp + fp) > 0 else 0.0
+                    rec = tp / (tp + fn) if (tp + fn) > 0 else 0.0
+                    f1 = (2 * prec * rec / (prec + rec)) if (prec + rec) > 0 else 0.0
+                    st.markdown("<div class='panel-title'>Ground-Truth Confusion Matrix</div>", unsafe_allow_html=True)
+                    cm_c1, cm_c2 = st.columns([1.2, 1])
+                    with cm_c1:
+                        st.plotly_chart(cm_fig, use_container_width=True)
+                    with cm_c2:
+                        st.metric("Accuracy", f"{(cm_agree / cm_total * 100):.2f}%" if cm_total else "0.00%")
+                        st.metric("Precision", f"{prec * 100:.2f}%")
+                        st.metric("Recall", f"{rec * 100:.2f}%")
+                        st.metric("F1-Score", f"{f1 * 100:.2f}%")
+                elif 'Isolation_Forest' in res_df.columns and 'LOF' in res_df.columns:
+                    st.markdown("<div class='panel-title'>Cross-Model Confusion Matrix (Isolation Forest vs. LOF)</div>", unsafe_allow_html=True)
+                    cm_fig, cm_agree, cm_total = render_confusion_matrix_figure(
+                        res_df['Isolation_Forest'], res_df['LOF'], "Isolation Forest", "Local Outlier Factor (LOF)", height=270
+                    )
+                    st.plotly_chart(cm_fig, use_container_width=True)
+                    st.caption(f"Cross-Model Agreement Rate: {(cm_agree / cm_total * 100):.1f}% ({cm_agree:,} / {cm_total:,} records)")
+
                 csv_data = filtered_df.to_csv(index=False).encode('utf-8')
                 st.download_button(
                     "Download Audit Report (CSV)",
@@ -1722,6 +1768,29 @@ else:
             - **Inference Mode**: `Novelty Detection (Fitted baseline)`
             - **Operating Principle**: Evaluates the local density deviation of a sample relative to its nearest surrounding cluster neighbors.
             """)
+
+        if baseline_df is not None:
+            st.markdown("---")
+            st.markdown("### Cross-Model Confusion Matrix (Baseline Portfolio)")
+            st.caption(f"Compares Isolation Forest against Local Outlier Factor across all {len(baseline_df):,} baseline transactions at {sensitivity:.1f}% sensitivity.")
+            enr_gov = engineer_features(baseline_df, upper_limit=metadata['upper_limit'])
+            X_gov = preprocess_for_inference(enr_gov, scaler, metadata)
+            iso_s_gov = iso_model.decision_function(X_gov)
+            lof_s_gov = lof_model.score_samples(X_gov)
+            iso_p_gov = np.where(iso_s_gov < np.percentile(iso_s_gov, sensitivity), "Anomaly", "Normal")
+            lof_p_gov = np.where(lof_s_gov < np.percentile(lof_s_gov, sensitivity), "Anomaly", "Normal")
+            gov_cm_fig, gov_agree, gov_total = render_confusion_matrix_figure(
+                iso_p_gov, lof_p_gov, "Isolation Forest", "Local Outlier Factor (LOF)", height=280
+            )
+            cm_left, cm_right = st.columns([1.3, 1])
+            with cm_left:
+                st.plotly_chart(gov_cm_fig, use_container_width=True)
+            with cm_right:
+                both_anom = int(((iso_p_gov == "Anomaly") & (lof_p_gov == "Anomaly")).sum())
+                both_norm = int(((iso_p_gov == "Normal") & (lof_p_gov == "Normal")).sum())
+                st.metric("Agreement Rate", f"{(gov_agree / gov_total * 100):.2f}%")
+                st.metric("Critical Consensus (Both Anomaly)", f"{both_anom:,}")
+                st.metric("Both Normal", f"{both_norm:,}")
 
         st.markdown("---")
         st.markdown("### REST API Integration (`api.py`)")
